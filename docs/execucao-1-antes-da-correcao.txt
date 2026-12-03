@@ -1,0 +1,94 @@
+  Determinando os projetos a serem restaurados...
+  Chapter.IntegrationTests\Chapter.IntegrationTests.csproj restaurado (em 264 ms).
+  Chapter.WebApi\Chapter.WebApi.csproj restaurado (em 264 ms).
+  Chapter.Tests\Chapter.Tests.csproj restaurado (em 264 ms).
+  Chapter.WebApi -> Chapter.WebApi\bin\Debug\net10.0\Chapter.WebApi.dll
+  Chapter.Tests -> Chapter.Tests\bin\Debug\net10.0\Chapter.Tests.dll
+Execução de teste para Chapter.Tests\bin\Debug\net10.0\Chapter.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+  Chapter.IntegrationTests -> Chapter.IntegrationTests\bin\Debug\net10.0\Chapter.IntegrationTests.dll
+Execução de teste para Chapter.IntegrationTests\bin\Debug\net10.0\Chapter.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+  Com falha Get_QuandoChamado_RetornaResultadoDeOK [203 ms]
+  Mensagem de erro:
+   O método de teste Chapter.Tests.LivroControllerTest.Get_QuandoChamado_RetornaResultadoDeOK lançou a exceção: 
+System.NotSupportedException: Unsupported expression: x => x.Listar()
+Non-overridable members (here: LivroRepository.Listar) may not be used in setup / verification expressions.
+  Rastreamento de pilha:
+     at Moq.Guard.IsOverridable(MethodInfo method, Expression expression) in /_/src/Moq/Guard.cs:line 99
+   at Moq.MethodExpectation..ctor(LambdaExpression expression, MethodInfo method, IReadOnlyList`1 arguments, Boolean exactGenericTypeArguments, Boolean skipMatcherInitialization, Boolean allowNonOverridable) in /_/src/Moq/MethodExpectation.cs:line 87
+   at Moq.ExpressionExtensions.<Split>g__Split|5_0(Expression e, Expression& r, MethodExpectation& p, Boolean assignment, Boolean allowNonOverridableLastProperty) in /_/src/Moq/ExpressionExtensions.cs:line 219
+   at Moq.ExpressionExtensions.Split(LambdaExpression expression, Boolean allowNonOverridableLastProperty) in /_/src/Moq/ExpressionExtensions.cs:line 149
+   at Moq.Mock.SetupRecursive[TSetup](Mock mock, LambdaExpression expression, Func`4 setupLast, Boolean allowNonOverridableLastProperty) in /_/src/Moq/Mock.cs:line 645
+   at Moq.Mock.Setup(Mock mock, LambdaExpression expression, Condition condition) in /_/src/Moq/Mock.cs:line 500
+   at Moq.Mock`1.Setup[TResult](Expression`1 expression) in /_/src/Moq/Mock`1.cs:line 452
+   at Chapter.Tests.LivroControllerTest.Get_QuandoChamado_RetornaResultadoDeOK() in Chapter.Tests\LivroControllerTest.cs:line 28
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+
+Com falha! – Com falha:     1, Aprovado:     1, Ignorado:     0, Total:     2, Duração: 505 ms - Chapter.Tests.dll (net10.0)
+  Com falha Repositório: Atualizar id inexistente não lança exceção nem altera o banco [22 ms]
+  Mensagem de erro:
+   Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   System.NullReferenceException: Object reference not set to an instance of an object.
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetOrCreateEntry(Object entity, IEntityType entityType)
+   at Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.EntryWithoutDetectChanges(TEntity entity)
+   at Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.Update(TEntity entity)
+   at Chapter.WebApi.Repositories.LivroRepository.Atualizar(Int32 id, Livro livro) in Chapter.WebApi\Repositories\LivroRepository.cs:line 63
+   at Chapter.IntegrationTests.LivroRepositoryIntegrationTests.<>c__DisplayClass8_0.<Atualizar_Inexistente_NaoLancaExcecao>b__0() in Chapter.IntegrationTests\LivroRepositoryIntegrationTests.cs:line 86
+   at Xunit.Record.Exception(Action testCode) in /_/src/xunit.core/Record.cs:line 25
+  Rastreamento de pilha:
+     at Chapter.IntegrationTests.LivroRepositoryIntegrationTests.Atualizar_Inexistente_NaoLancaExcecao() in Chapter.IntegrationTests\LivroRepositoryIntegrationTests.cs:line 88
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Com falha Repositório: Deletar id inexistente não lança exceção [2 ms]
+  Mensagem de erro:
+   Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   System.ArgumentNullException: Value cannot be null. (Parameter 'entity')
+   at Microsoft.EntityFrameworkCore.Utilities.Check.ThrowArgumentNull(String parameterName)
+   at Microsoft.EntityFrameworkCore.Utilities.Check.NotNull[T](T value, String parameterName)
+   at Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.Remove(TEntity entity)
+   at Chapter.WebApi.Repositories.LivroRepository.Deletar(Int32 id) in Chapter.WebApi\Repositories\LivroRepository.cs:line 78
+   at Chapter.IntegrationTests.LivroRepositoryIntegrationTests.<>c__DisplayClass10_0.<Deletar_Inexistente_NaoLancaExcecao>b__0() in Chapter.IntegrationTests\LivroRepositoryIntegrationTests.cs:line 109
+   at Xunit.Record.Exception(Action testCode) in /_/src/xunit.core/Record.cs:line 25
+  Rastreamento de pilha:
+     at Chapter.IntegrationTests.LivroRepositoryIntegrationTests.Deletar_Inexistente_NaoLancaExcecao() in Chapter.IntegrationTests\LivroRepositoryIntegrationTests.cs:line 111
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Com falha POST /api/login com e-mail e senha corretos retorna 200 e um token JWT [42 ms]
+  Mensagem de erro:
+   Assert.Equal() Failure: Values differ
+Expected: OK
+Actual:   InternalServerError
+  Rastreamento de pilha:
+     at Chapter.IntegrationTests.LoginApiTests.Login_CredenciaisValidas_Retorna200ComToken() in Chapter.IntegrationTests\LoginApiTests.cs:line 20
+--- End of stack trace from previous location ---
+  Com falha PUT /api/livros/999 (inexistente) retorna 404 [21 ms]
+  Mensagem de erro:
+   Assert.Equal() Failure: Values differ
+Expected: NotFound
+Actual:   InternalServerError
+  Rastreamento de pilha:
+     at Chapter.IntegrationTests.LivrosApiTests.Atualizar_Inexistente_Retorna404() in Chapter.IntegrationTests\LivrosApiTests.cs:line 96
+--- End of stack trace from previous location ---
+  Com falha DELETE /api/livros/1 com token válido retorna 204 e apaga do banco [19 ms]
+  Mensagem de erro:
+   O login deveria funcionar, mas a API respondeu 500 (InternalServerError).
+  Rastreamento de pilha:
+     at Chapter.IntegrationTests.ApiTestBase.ObterTokenAsync() in Chapter.IntegrationTests\ApiTestBase.cs:line 33
+   at Chapter.IntegrationTests.ApiTestBase.AutenticarAsync() in Chapter.IntegrationTests\ApiTestBase.cs:line 43
+   at Chapter.IntegrationTests.LivrosApiTests.Deletar_ComToken_Retorna204ERemoveDoBanco() in Chapter.IntegrationTests\LivrosApiTests.cs:line 125
+--- End of stack trace from previous location ---
+  Com falha DELETE /api/livros/999 (inexistente) com token retorna 404 [18 ms]
+  Mensagem de erro:
+   O login deveria funcionar, mas a API respondeu 500 (InternalServerError).
+  Rastreamento de pilha:
+     at Chapter.IntegrationTests.ApiTestBase.ObterTokenAsync() in Chapter.IntegrationTests\ApiTestBase.cs:line 33
+   at Chapter.IntegrationTests.ApiTestBase.AutenticarAsync() in Chapter.IntegrationTests\ApiTestBase.cs:line 43
+   at Chapter.IntegrationTests.LivrosApiTests.Deletar_Inexistente_ComToken_Retorna404() in Chapter.IntegrationTests\LivrosApiTests.cs:line 137
+--- End of stack trace from previous location ---
+
+Com falha! – Com falha:     6, Aprovado:    16, Ignorado:     0, Total:    22, Duração: 1 s - Chapter.IntegrationTests.dll (net10.0)

@@ -31,7 +31,7 @@ namespace Chapter.Tests
             var okResult = _controller.Listar();
 
             // Assert
-            Assert.AreEqual(200, okResult);
+            Assert.AreEqual(200, ((OkObjectResult)okResult).StatusCode);
         }
     }
 }
