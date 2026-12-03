@@ -3,8 +3,7 @@
 | | |
 |---|---|
 | **Atividade** | Testar uma API Web desenvolvida com Entity Framework — SA2, Desafio 2 (avaliativa, individual) |
-| **Aluno(a)** | _preencher_ |
-| **Turma** | _preencher_ |
+| **Aluno(a)** | _Caio César_ |
 | **Data** | 02/12/2026 |
 | **Repositório** | _(https://github.com/LScaio/atividade3)_ |
 
