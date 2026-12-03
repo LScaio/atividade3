@@ -1,6 +1,7 @@
 ﻿using Chapter.WebApi.Models;
 using Chapter.WebApi.Repositories;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.IdentityModel.Tokens.Jwt;
@@ -24,9 +25,11 @@ namespace Chapter.WebApi.Controllers
     public class LoginController : ControllerBase
     {
         private readonly UsuarioRepository _usuarioRepository;
-        public LoginController(UsuarioRepository usuarioRepository)
+        private readonly IConfiguration _configuration;
+        public LoginController(UsuarioRepository usuarioRepository, IConfiguration configuration)
         {
             _usuarioRepository = usuarioRepository;
+            _configuration = configuration;
         }
         /// <summary>
         /// Valida o usuário
@@ -61,8 +64,10 @@ namespace Chapter.WebApi.Controllers
                     new Claim(JwtRegisteredClaimNames.Jti, usuarioBuscado.Id.ToString()),
                 };
 
-            // Define a chave de acesso ao token
-            var key = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes("chapter-chave-autenticacao"));
+            // Define a chave de acesso ao token (lida do appsettings.json, a mesma usada no Startup).
+            // O algoritmo HS256 exige chave de pelo menos 256 bits (32 caracteres). A chave antiga,
+            // "chapter-chave-autenticacao", tinha só 26 caracteres e o login dava erro 500 (IDX10720).
+            var key = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
 
             // Define as credenciais do token
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);

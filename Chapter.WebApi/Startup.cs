@@ -2,6 +2,8 @@ using Chapter.WebApi.Contexts;
 using Chapter.WebApi.Repositories;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
@@ -12,15 +14,25 @@ namespace Chapter.WebApi
 {
     public class Startup
     {
-        // Chamado pelo host antes do mÈtodo Configure para configurar os serviÁos do aplicativo.
+        public Startup(IConfiguration configuration)
+        {
+            Configuration = configuration;
+        }
+
+        // Acesso ao appsettings.json (string de conex√£o, chave do JWT)
+        public IConfiguration Configuration { get; }
+
+        // Chamado pelo host antes do m√©todo Configure para configurar os servi√ßos do aplicativo.
         public void ConfigureServices(IServiceCollection services)
         {
-            // adiciona os serviÁos necess·rios para 
+            // adiciona os servi√ßos necess√°rios para
             services.AddControllers();
-            // se n„o existir uma inst‚ncia na memÛria da aplicaÁ„o, cria um novo
-            services.AddScoped<ChapterContext, ChapterContext>();
-            // a cada solicitaÁ„o, uma nova inst‚ncia È criada
-            services.AddTransient<LivroRepository, LivroRepository>();
+            // registra o contexto do Entity Framework com a string de conex√£o do appsettings.json
+            // (antes ficava fixa no c√≥digo, apontando para o computador do autor)
+            services.AddDbContext<ChapterContext>(options =>
+                options.UseSqlServer(Configuration.GetConnectionString("Chapter")));
+            // a cada solicita√ß√£o, uma nova inst√¢ncia √© criada
+            services.AddTransient<ILivroRepository, LivroRepository>();
             services.AddTransient<UsuarioRepository, UsuarioRepository>();
             // configura o swagger
             services.AddSwaggerGen(c =>
@@ -41,31 +53,32 @@ namespace Chapter.WebApi
                {
                    options.TokenValidationParameters = new TokenValidationParameters
                    {
-                        // Valida quem est· solicitando
+                        // Valida quem est√° solicitando
                         ValidateIssuer = true,
 
-                        // Valida quem est· recebendo
+                        // Valida quem est√° recebendo
                         ValidateAudience = true,
 
                         // Define se o tempo de expiracao sera validado
                         ValidateLifetime = true,
 
                         // Forma de criptografia e ainda valida a chave de autenticacaoo
-                        IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes("chapter-chave-autenticacao")),
+                        // (a chave vem do appsettings.json e precisa ter pelo menos 32 caracteres / 256 bits)
+                        IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(Configuration["Jwt:Key"])),
 
                         // Valida o tempo de expiracao do token
                         ClockSkew = TimeSpan.FromMinutes(30),
 
-                        // Nome do issuer, de onde est· vindo
+                        // Nome do issuer, de onde est√° vindo
                         ValidIssuer = "chapter.webapi",
 
-                        // Nome do audience, para onde est· indo
+                        // Nome do audience, para onde est√° indo
                         ValidAudience = "chapter.webapi"
                    };
                });
         }
 
-        // O mÈtodo Configure È usado para especificar como o aplicativo responde ‡s solicitaÁıes HTTP.
+        // O m√©todo Configure √© usado para especificar como o aplicativo responde √†s solicita√ß√µes HTTP.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             if (env.IsDevelopment())

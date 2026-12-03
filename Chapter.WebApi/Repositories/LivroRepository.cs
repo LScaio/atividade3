@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace Chapter.WebApi.Repositories
 {
-    public class LivroRepository
+    public class LivroRepository : ILivroRepository
     {
         // possui acesso aos dados
         private readonly ChapterContext _context;
@@ -47,21 +47,22 @@ namespace Chapter.WebApi.Repositories
         {
             // Busca o livro por id
             Livro livroBuscado = _context.Livros.Find(id);
-            // caso encontre o livro, atualiza as informacoes
-            if (livroBuscado != null)
+            // caso NÃO encontre o livro, não há o que atualizar
+            // (antes o código seguia e chamava Update(null), gerando exceção e erro 500 na API)
+            if (livroBuscado == null)
             {
-                // Atribui os novos valores
-                livroBuscado.Titulo = livro.Titulo;
-                livroBuscado.QuantidadePaginas = livro.QuantidadePaginas;
-                livroBuscado.Disponivel = livro.Disponivel;
+                return;
             }
-            // UPDATE Livros SET Titulo = @Titulo, 
+            // Atribui os novos valores
+            livroBuscado.Titulo = livro.Titulo;
+            livroBuscado.QuantidadePaginas = livro.QuantidadePaginas;
+            livroBuscado.Disponivel = livro.Disponivel;
+            // UPDATE Livros SET Titulo = @Titulo,
             // QuantidadePaginas = @QuantidadePaginas,
             // Disponivel = @Disponivel
             // WHERE Id = @IdRecebido;
-            // Adiciona o livro atualizado
-            _context.Livros.Update(livroBuscado);
-            // Salva (persistir) as informações para serem gravadas no banco de dados
+            // O livro buscado já é rastreado pelo Entity Framework,
+            // então basta salvar (persistir) as alterações no banco de dados
             _context.SaveChanges();
 
         }
@@ -74,6 +75,12 @@ namespace Chapter.WebApi.Repositories
         {
             // Busca um livro através do seu id
             Livro livroBuscado = _context.Livros.Find(id);
+            // caso NÃO encontre o livro, não há o que remover
+            // (antes chamava Remove(null), gerando exceção e erro 500 na API)
+            if (livroBuscado == null)
+            {
+                return;
+            }
             // Remove o livro que foi buscado
             _context.Livros.Remove(livroBuscado);
             // Salva as alterações

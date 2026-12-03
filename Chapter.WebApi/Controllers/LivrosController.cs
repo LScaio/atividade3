@@ -21,8 +21,9 @@ namespace Chapter.WebApi.Controllers
     // [ControllerBase] - requisicoes HTTP
     public class LivrosController : ControllerBase
     {
-        private readonly LivroRepository _livroRepository;
-        public LivrosController(LivroRepository livroRepository)
+        // depende da interface (e não da classe concreta) para poder ser testado com Mock
+        private readonly ILivroRepository _livroRepository;
+        public LivrosController(ILivroRepository livroRepository)
         {
             _livroRepository = livroRepository;
         }
@@ -72,6 +73,11 @@ namespace Chapter.WebApi.Controllers
             // atualizar as informações de um livro 
             // no corpo da requisição, corresponde as novas informações do livro
             // na solicitação, o id do livro a ser atualizado
+            // se o livro não existir, retorna 404 (antes retornava erro 500)
+            if (_livroRepository.BuscarPorId(id) == null)
+            {
+                return NotFound();
+            }
             _livroRepository.Atualizar(id, livro);
             return StatusCode(204);
         }
@@ -81,6 +87,11 @@ namespace Chapter.WebApi.Controllers
         [HttpDelete("{id}")] // o id passado no DELETE /api/livros/1
         public IActionResult Deletar(int id)
         {
+            // se o livro não existir, retorna 404 (antes retornava erro 500)
+            if (_livroRepository.BuscarPorId(id) == null)
+            {
+                return NotFound();
+            }
             _livroRepository.Deletar(id);
             return StatusCode(204);
         }

@@ -13,15 +13,9 @@ namespace Chapter.WebApi.Contexts
           : base(options)
         {
         }
-        // vamos utilizar esse método para configurar o banco de dados
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                // cada provedor tem sua sintaxe para especificação
-                optionsBuilder.UseSqlServer("Data Source=DESKTOP-KHGJH1M\\SQLEXPRESS; initial catalog=Chapter; Integrated Security=true");
-            }
-        }
+        // O banco de dados é configurado no Startup (AddDbContext), com a string de conexão
+        // "Chapter" do appsettings.json. Antes ficava fixa aqui, apontando para
+        // DESKTOP-KHGJH1M\SQLEXPRESS, e a API só funcionava no computador do autor.
         // dbset representa as entidades que serão utilizadas nas operações de leitura, criação, atualização e deleção
         // virtual é adicionado para o método ser sobreescrito
         public virtual DbSet<Livro> Livros { get; set; }

@@ -24,7 +24,8 @@ namespace Chapter.Tests
         [TestMethod]
         public void Get_QuandoChamado_RetornaResultadoDeOK()
         {
-            var repository = new Mock<LivroRepository>();
+            // Mock da interface: o Moq não consegue simular métodos não virtuais da classe concreta
+            var repository = new Mock<ILivroRepository>();
             repository.Setup(x => x.Listar()).Returns(livros);
             var _controller = new LivrosController(repository.Object);
             // Act

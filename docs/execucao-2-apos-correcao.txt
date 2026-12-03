@@ -1,0 +1,13 @@
+  Determinando os projetos a serem restaurados...
+  Todos os projetos estão atualizados para restauração.
+  Chapter.WebApi -> Chapter.WebApi\bin\Debug\net10.0\Chapter.WebApi.dll
+  Chapter.Tests -> Chapter.Tests\bin\Debug\net10.0\Chapter.Tests.dll
+  Chapter.IntegrationTests -> Chapter.IntegrationTests\bin\Debug\net10.0\Chapter.IntegrationTests.dll
+Execução de teste para Chapter.Tests\bin\Debug\net10.0\Chapter.Tests.dll (.NETCoreApp,Version=v10.0)
+Execução de teste para Chapter.IntegrationTests\bin\Debug\net10.0\Chapter.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+1 arquivos de teste no total corresponderam ao padrão especificado.
+
+Aprovado!  – Com falha:     0, Aprovado:     2, Ignorado:     0, Total:     2, Duração: 137 ms - Chapter.Tests.dll (net10.0)
+
+Aprovado!  – Com falha:     0, Aprovado:    22, Ignorado:     0, Total:    22, Duração: 970 ms - Chapter.IntegrationTests.dll (net10.0)
