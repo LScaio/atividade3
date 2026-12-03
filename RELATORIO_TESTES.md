@@ -6,7 +6,7 @@
 | **Aluno(a)** | _preencher_ |
 | **Turma** | _preencher_ |
 | **Data** | 02/12/2026 |
-| **Repositório** | _colar o link do GitHub_ |
+| **Repositório** | _(https://github.com/LScaio/atividade3)_ |
 
 ---
 
